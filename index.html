@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Hepatitis A – Comprehensive PHN Review</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .group:hover .group-hover\:rotate-y-180 { transform: rotateY(180deg); }
+
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #eab308; border-radius: 8px; }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { hepa: { light: '#fef9c3', DEFAULT: '#eab308', dark: '#a16207' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header with burger on LEFT -->
+    <div class="md:hidden bg-hepa-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40">
+            <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none">
+            <i class="fa-solid fa-virus-hepatitis mr-2 text-hepa-light"></i> Hepatitis A
+        </h1>
+        <div class="w-8"></div>
+    </div>
+
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-transform duration-300 shrink-0 border-r border-slate-200">
+        <div class="p-6 bg-gradient-to-br from-hepa-dark to-hepa text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-virus-hepatitis text-hepa-light mr-2"></i> Hepatitis A</h1>
+            <p class="text-sm text-yellow-100 mt-1 font-medium">Viral Hepatitis · PHN Review</p>
+        </div>
+        <div class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 bg-hepa-light text-hepa-dark border-r-4 border-hepa-dark transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden text-slate-400"></i> Home / Start</button></li>
+                <li><button onclick="showSection('overview')" id="btn-overview" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-globe w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Epidemiology & Overview</button></li>
+                <li><button onclick="showSection('clinical')" id="btn-clinical" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Clinical Features & Diagnosis</button></li>
+                <li><button onclick="showSection('transmission')" id="btn-transmission" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-hand-holding-medical w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Transmission & Risk Factors</button></li>
+                <li><button onclick="showSection('prevention')" id="btn-prevention" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-syringe w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Prevention & Vaccination</button></li>
+                <li><button onclick="showSection('treatment')" id="btn-treatment" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-capsules w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Treatment & Complications</button></li>
+                <li><button onclick="showSection('phn')" id="btn-phn" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> PHN Role & Nursing Care</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-brain w-6 text-hepa nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Mnemonic Appendix</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 text-slate-600 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-hepa mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-hepa"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-hepa-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5 pointer-events-none"><i class="fa-solid fa-virus-hepatitis text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-hepa-light mb-6 shadow-sm border border-white/20">
+                            <i class="fa-solid fa-virus-hepatitis text-5xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-yellow-200 mb-2 uppercase tracking-widest">Viral Hepatitis</h3>
+                        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight drop-shadow-md">Hepatitis A</h1>
+                        <div class="bg-white/10 backdrop-blur inline-block px-6 py-3 rounded-full mb-10 border border-white/20">
+                            <p class="text-lg text-white font-medium">"Fecal‑oral transmission – preventable by vaccine."</p>
+                        </div>
+                        <button onclick="unlockFirstSection()" class="bg-yellow-600 hover:bg-yellow-500 text-white font-black py-4 px-10 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto focus:outline-none">
+                            Begin Lecture <i class="fa-solid fa-arrow-right ml-3"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1: Epidemiology & Overview -->
+            <section id="overview" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hepa pb-3"><i class="fa-solid fa-globe text-hepa mr-4"></i> Epidemiology & Overview</h2>
+                    <div class="bg-yellow-50 border-l-4 border-hepa p-4 mb-6 rounded-r shadow-sm">
+                        <p><strong class="text-hepa-dark">Hepatitis A</strong> – acute viral hepatitis caused by <span class="reveal-text font-bold">Hepatitis A virus (HAV)</span>, an RNA picornavirus.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-chart-line text-hepa mr-2"></i> Public Health Significance</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-sm">
+                                <li>Endemic in the Philippines; sporadic and epidemic outbreaks occur.</li>
+                                <li>Common in <span class="reveal-text">children and young adults</span> in areas with poor sanitation.</li>
+                                <li>Infection confers lifelong immunity; no chronic carrier state.</li>
+                                <li>Case fatality low (<0.5%), higher in older adults (>50 years) and those with chronic liver disease.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                            <h3 class="font-bold text-lg mb-3"><i class="fa-solid fa-virus mr-2 text-hepa"></i> Agent & Reservoir</h3>
+                            <p><strong>Etiologic agent:</strong> Hepatitis A virus (HAV) – non‑enveloped, very resilient in environment.</p>
+                            <p><strong>Reservoir:</strong> <span class="reveal-text">Humans only</span> (no animal reservoir).</p>
+                            <p><strong>Incubation period:</strong> <span class="reveal-text">15‑50 days (average 28‑30 days)</span>.</p>
+                            <p><strong>Virus shedding:</strong> Present in stool from 2 weeks before onset of symptoms until 1 week after jaundice appears.</p>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('overview')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-hepa"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 2: Clinical Features & Diagnosis -->
+            <section id="clinical" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hepa pb-3"><i class="fa-solid fa-stethoscope text-hepa mr-4"></i> Clinical Features & Diagnosis</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 p-5 rounded-xl border border-red-200">
+                            <h3 class="font-bold text-lg text-red-800 mb-2">Signs & Symptoms</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li><strong>Prodromal phase:</strong> Fever, malaise, anorexia, nausea, vomiting, abdominal pain, fatigue.</li>
+                                <li><strong>Icteric phase:</strong> Jaundice (yellowish skin/sclera), dark urine, clay‑colored stools, hepatomegaly.</li>
+                                <li>Young children often <span class="reveal-text">asymptomatic or mild</span>; older children and adults more likely to be jaundiced.</li>
+                                <li>Typical duration: 2‑8 weeks; complete recovery in most.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-xl border border-blue-200">
+                            <h3 class="font-bold text-lg">Diagnosis</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li><strong>Serology:</strong> Anti‑HAV IgM – indicates acute infection (positive during illness).</li>
+                                <li>Anti‑HAV IgG – indicates past infection or vaccination (lifelong immunity).</li>
+                                <li>Elevated liver enzymes (ALT, AST) during acute phase.</li>
+                                <li>History + symptoms + exposure risk (travel, contaminated food/water).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('clinical')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-hepa"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 3: Transmission & Risk Factors -->
+            <section id="transmission" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hepa pb-3"><i class="fa-solid fa-hand-holding-medical text-hepa mr-4"></i> Transmission & Risk Factors</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-red-50 p-5 rounded-xl border border-red-200">
+                            <h3 class="font-bold text-lg text-red-800 mb-2"><i class="fa-solid fa-people-arrows"></i> Mode of Transmission</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li><strong>Fecal‑oral route</strong> – ingestion of contaminated food, water, or ice.</li>
+                                <li>Direct person‑to‑person contact (e.g., household contacts, daycare centers).</li>
+                                <li>Contaminated shellfish (oysters, clams) from sewage‑contaminated waters.</li>
+                                <li>Contaminated fruits, vegetables, salads.</li>
+                                <li>Not transmitted by blood (rarely, via blood products during viremia).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-amber-50 p-5 rounded-xl border border-amber-200">
+                            <h3 class="font-bold text-lg">Risk Factors</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>Travel to endemic areas (developing countries).</li>
+                                <li>Poor sanitation, lack of clean water.</li>
+                                <li>Household or sexual contact with an infected person.</li>
+                                <li>Daycare attendance (children and staff).</li>
+                                <li>Men who have sex with men (MSM).</li>
+                                <li>Injecting drug users (non‑sterile equipment).</li>
+                                <li>Consumption of raw shellfish from contaminated waters.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('transmission')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-hepa"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 4: Prevention & Vaccination -->
+            <section id="prevention" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hepa pb-3"><i class="fa-solid fa-syringe text-hepa mr-4"></i> Prevention & Vaccination</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-green-50 p-5 rounded-xl border border-green-200">
+                            <h3 class="font-bold text-lg"><i class="fa-solid fa-shield-heart"></i> Environmental & Personal</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>Safe drinking water (boil or chlorinate).</li>
+                                <li>Proper sanitation and sewage disposal.</li>
+                                <li>Handwashing (especially after toilet, before eating, after changing diapers).</li>
+                                <li>Thorough cooking of shellfish and food hygiene.</li>
+                                <li>Post‑exposure prophylaxis: <span class="reveal-text">Immune globulin (IG) within 14 days of exposure</span> or vaccine.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-xl border border-blue-200">
+                            <h3 class="font-bold text-lg">Vaccination (Inactivated HAV Vaccine)</h3>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>Schedule: <span class="reveal-text">Two doses, 6‑12 months apart</span>.</li>
+                                <li>Recommended for: children (routine at 12‑23 months), travelers, MSM, IV drug users, chronic liver disease patients, food handlers, daycare workers.</li>
+                                <li>In the Philippines: available in private sector; some local governments include in routine immunization.</li>
+                                <li>Long‑lasting protection (≥20 years).</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('prevention')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-hepa"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 5: Treatment & Complications -->
+            <section id="treatment" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hepa pb-3"><i class="fa-solid fa-capsules text-hepa mr-4"></i> Treatment & Complications</h2>
+                    <div class="bg-amber-50 p-5 rounded-xl border border-amber-200 mb-6">
+                        <h3 class="font-bold text-lg">Management Principles</h3>
+                        <ul class="list-disc pl-5 space-y-1 text-sm">
+                            <li><strong>No specific antiviral therapy.</strong> Management is supportive.</li>
+                            <li>Bed rest, adequate nutrition, hydration.</li>
+                            <li>Avoid alcohol and hepatotoxic drugs (e.g., paracetamol in excess).</li>
+                            <li>Hospitalization for severe cases (fulminant hepatitis).</li>
+                            <li>Most patients recover fully within 2‑8 weeks.</li>
+                        </ul>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-4 rounded-xl">
+                            <h3 class="font-bold">Complications</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li>Fulminant hepatitis (acute liver failure) – rare (0.1-0.5%).</li>
+                                <li>Prolonged cholestasis (itching, jaundice >3 months).</li>
+                                <li>Relapsing hepatitis (symptoms recur within 6 months).</li>
+                                <li>Higher risk of severe disease in older adults and chronic liver disease patients.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-hepa-light p-4 rounded-xl">
+                            <h3 class="font-bold">Prognosis</h3>
+                            <ul class="list-disc pl-5 text-sm">
+                                <li>Excellent; <span class="reveal-text">100% recovery without chronicity</span>.</li>
+                                <li>Lifelong immunity after infection.</li>
+                                <li>No chronic carrier state.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="openQuiz('treatment')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-hepa"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 6: PHN Role & Nursing Care -->
+            <section id="phn" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hepa pb-3"><i class="fa-solid fa-user-nurse text-hepa mr-4"></i> PHN Role & Nursing Care</h2>
+                    <ul class="list-disc pl-5 space-y-3 text-slate-700">
+                        <li><strong>Case reporting:</strong> Hepatitis A is a notifiable disease (under NESSS laboratory‑diagnosed).</li>
+                        <li><strong>Health education:</strong> Promote handwashing, safe water, sanitation, and vaccination.</li>
+                        <li><strong>Isolation:</strong> Enteric precautions for hospitalized patients (gloves, gown, hand hygiene) during first week of jaundice.</li>
+                        <li><strong>Contact tracing & post‑exposure prophylaxis:</strong> Identify close contacts; administer immune globulin or vaccine within 14 days of exposure.</li>
+                        <li><strong>Outbreak control:</strong> Investigate common source (food/water), implement control measures (chlorination, closing contaminated food sources).</li>
+                        <li><strong>Vaccination promotion:</strong> Promote routine childhood vaccination and for high‑risk groups.</li>
+                        <li><strong>Supportive care:</strong> Advise bed rest, small frequent meals, avoid alcohol.</li>
+                    </ul>
+                    <div class="bg-indigo-50 mt-6 p-4 rounded-xl border border-indigo-200">
+                        <p class="font-bold"><i class="fa-regular fa-hospital"></i> Related DOH Programs:</p>
+                        <p>Environmental Health & Sanitation · Expanded Program on Immunization (hepatitis A vaccine for priority groups) · Food Safety Program</p>
+                    </div>
+                    <button onclick="openQuiz('phn')" class="mt-8 w-full bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors flex items-center justify-center text-lg"><i class="fa-solid fa-list-check mr-3 text-2xl text-hepa"></i> Take Quiz to Unlock Next Section</button>
+                </div>
+            </section>
+
+            <!-- SECTION 7: Mnemonic Appendix -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-hepa pb-3"><i class="fa-solid fa-brain text-hepa mr-4"></i> Mnemonic Appendix</h2>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
+                        <table class="w-full text-left text-sm md:text-base">
+                            <thead class="bg-slate-800 text-white"><tr><th class="p-3">Topic</th><th class="p-3">Mnemonic</th><th class="p-3">Meaning</th></tr></thead>
+                            <tbody class="divide-y bg-white">
+                                <tr><td class="p-3 font-semibold">Transmission route</td><td class="font-black text-hepa">Fecal-oral</td><td class="reveal-text">Ingestion of contaminated food/water, direct contact</td></tr>
+                                <tr class="bg-slate-50"><td class="p-3 font-semibold">Incubation period</td><td class="font-black text-hepa">15-50 days (avg 28-30)</td><td class="reveal-text">Longer than most enteric infections</td></tr>
+                                <tr><td class="p-3 font-semibold">Diagnostic marker (acute)</td><td class="font-black text-hepa">IgM anti-HAV</td><td class="reveal-text">Positive during acute illness; IgG indicates past infection/vaccination</td></tr>
+                                <tr class="bg-slate-50"><td class="p-3 font-semibold">High-risk groups for vaccine</td><td class="font-black text-hepa">T.C.M.F. (Travelers, Chronic liver disease, MSM, Food handlers)</td><td class="reveal-text">Travelers to endemic areas, chronic liver disease, men who have sex with men, food handlers</td></tr>
+                                <tr><td class="p-3 font-semibold">Vaccine schedule</td><td class="font-black text-hepa">2 doses (0, 6-12 months)</td><td class="reveal-text">Two doses for long-term protection</td></tr>
+                                <tr class="bg-slate-50"><td class="p-3 font-semibold">Post‑exposure prophylaxis</td><td class="font-black text-hepa">IG or vaccine ≤14 days</td><td class="reveal-text">Immune globulin or vaccine within 14 days of exposure</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl shadow-md hover:bg-amber-400 transition-colors text-lg"><i class="fa-solid fa-graduation-cap mr-3"></i> Take Final 50‑Item Exam</button>
+                </div>
+            </section>
+
+            <!-- FINAL QUIZ SECTION -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final Comprehensive Exam</h2>
+                    <p class="text-lg text-slate-600 mb-8 max-w-2xl">You have completed all modules. Test your mastery of Hepatitis A – 50 items, need 75% to pass.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-slate-800 text-white font-black py-4 rounded-xl shadow-md hover:bg-slate-900 transition-colors text-xl">Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <p class="text-slate-600 mb-6 font-medium border-b border-slate-200 pb-4">Score at least <span class="font-bold text-hepa">75%</span> to unlock next section.</p>
+            <div id="quiz-questions-container" class="space-y-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-hepa text-white font-bold py-4 rounded-xl hover:bg-hepa-dark transition-colors shadow-lg text-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100 border border-slate-200"></div>
+        </div>
+    </div>
+
+    <script>
+        let unlockedSections = ['home'];
+        const quizzes = {
+            overview: { title: 'Epidemiology & Overview', next: 'clinical', questions: [
+                { q: "What is the causative agent of Hepatitis A?", options: ["Hepatitis B virus", "Hepatitis A virus (HAV)", "Hepatitis C virus", "Hepatitis E virus"], ans: 1 },
+                { q: "What is the average incubation period of Hepatitis A?", options: ["1-7 days", "15-50 days (average 28-30)", "2-6 weeks", "6-12 months"], ans: 1 },
+                { q: "Hepatitis A infection results in:", options: ["Chronic carrier state in 10%", "Lifelong immunity, no chronic carriage", "Chronic liver disease in most", "Asymptomatic infection only in adults"], ans: 1 },
+                { q: "Which age group is most commonly asymptomatic in HAV infection?", options: ["Adults", "Young children", "Elderly", "Pregnant women"], ans: 1 },
+                { q: "The reservoir of Hepatitis A virus is:", options: ["Animals only", "Humans only", "Water", "Insects"], ans: 1 },
+                { q: "In the Philippines, Hepatitis A is:", options: ["Eradicated", "Endemic with outbreaks", "Only imported", "Very rare"], ans: 1 },
+                { q: "The virus is most stable in the environment at:", options: ["High temperature", "Low temperature and low pH", "Dry conditions", "Ultraviolet light"], ans: 1 },
+                { q: "Which of the following is NOT a mode of HAV transmission?", options: ["Contaminated water", "Contaminated shellfish", "Respiratory droplets", "Person-to-person contact"], ans: 2 },
+                { q: "Viral shedding in stool occurs:", options: ["Only after jaundice appears", "From 2 weeks before symptoms to 1 week after jaundice", "Only during the icteric phase", "For years after infection"], ans: 1 },
+                { q: "The case fatality rate of Hepatitis A is:", options: ["High (>10%)", "Low (<0.5%)", "Moderate (5-10%)", "Zero"], ans: 1 }
+            ] },
+            clinical: { title: 'Clinical Features & Diagnosis', next: 'transmission', questions: [
+                { q: "Which serologic marker indicates acute Hepatitis A infection?", options: ["Anti-HAV IgG", "Anti-HAV IgM", "HBsAg", "Anti-HCV"], ans: 1 },
+                { q: "A patient presents with dark urine, clay‑colored stools, and jaundice. The most likely diagnosis is:", options: ["Gastroenteritis", "Hepatitis A", "Urinary tract infection", "Pancreatitis"], ans: 1 },
+                { q: "Elevated liver enzymes in acute Hepatitis A typically show:", options: ["Normal ALT", "Marked elevation of ALT and AST", "Isolated elevation of ALP", "Normal AST only"], ans: 1 },
+                { q: "The prodromal phase of Hepatitis A includes all EXCEPT:", options: ["Fever", "Anorexia", "Jaundice", "Nausea"], ans: 2 },
+                { q: "Anti-HAV IgG indicates:", options: ["Acute infection", "Past infection or vaccination (immunity)", "Chronic carrier state", "Active viral replication"], ans: 1 },
+                { q: "Young children with Hepatitis A typically present with:", options: ["Severe jaundice", "Mild or no symptoms", "Fulminant hepatitis", "Chronic liver disease"], ans: 1 },
+                { q: "The typical duration of acute Hepatitis A illness is:", options: ["1-2 days", "2-8 weeks", "6 months", ">1 year"], ans: 1 },
+                { q: "Which of the following is NOT a symptom of acute Hepatitis A?", options: ["Jaundice", "Dark urine", "Clay‑colored stools", "Blood in stool"], ans: 3 },
+                { q: "A patient with suspected Hepatitis A should have which test performed?", options: ["HBsAg", "Anti-HAV IgM", "HIV ELISA", "Blood culture"], ans: 1 },
+                { q: "The liver enzyme pattern in acute viral hepatitis includes:", options: ["Normal AST, elevated ALT", "Elevated AST and ALT (often >10x ULN)", "Isolated alkaline phosphatase elevation", "Normal liver enzymes"], ans: 1 }
+            ] },
+            transmission: { title: 'Transmission & Risk Factors', next: 'prevention', questions: [
+                { q: "Hepatitis A is transmitted primarily through:", options: ["Blood transfusion", "Fecal-oral route (contaminated food/water)", "Sexual contact only", "Respiratory droplets"], ans: 1 },
+                { q: "Which of the following is a risk factor for Hepatitis A?", options: ["Travel to endemic countries", "Consuming properly cooked food", "Vaccination", "Using clean water"], ans: 0 },
+                { q: "Contaminated shellfish are a vehicle for HAV because:", options: ["They concentrate virus from sewage-contaminated water", "They produce the virus", "They are always raw", "They are cooked thoroughly"], ans: 0 },
+                { q: "Household contacts of a person with Hepatitis A should receive:", options: ["No prophylaxis", "Immune globulin or vaccine within 14 days of exposure", "Antibiotics", "Isolation for 6 months"], ans: 1 },
+                { q: "Which of the following is NOT a high‑risk group for HAV?", options: ["Men who have sex with men", "Daycare attendees and staff", "Fully vaccinated individuals", "Travelers to endemic areas"], ans: 2 },
+                { q: "A daycare center outbreak of Hepatitis A is most likely due to:", options: ["Airborne spread", "Fecal‑oral transmission (diaper changing, poor handwashing)", "Contaminated milk", "Bloodborne transmission"], ans: 1 },
+                { q: "Which of the following does NOT transmit Hepatitis A?", options: ["Contaminated water", "Raw oysters", "Sharing utensils with an infected person", "Mosquito bite"], ans: 3 },
+                { q: "The most infectious period of Hepatitis A is:", options: ["After jaundice appears", "During the prodromal phase before jaundice", "During convalescence", "After full recovery"], ans: 1 },
+                { q: "Which population is at highest risk for severe disease?", options: ["Children <5 years", "Older adults (>50 years) and chronic liver disease patients", "Adolescents", "Pregnant women"], ans: 1 },
+                { q: "Injection drug users can acquire HAV through:", options: ["Needle sharing (fecal contamination of drugs)", "Sexual contact only", "Airborne", "Water"], ans: 0 }
+            ] },
+            prevention: { title: 'Prevention & Vaccination', next: 'treatment', questions: [
+                { q: "The Hepatitis A vaccine is:", options: ["Live attenuated", "Inactivated (killed) virus vaccine", "Recombinant protein", "DNA vaccine"], ans: 1 },
+                { q: "How many doses of Hepatitis A vaccine are required for long-term protection?", options: ["1", "2 (0 and 6-12 months)", "3", "Annual booster"], ans: 1 },
+                { q: "Post‑exposure prophylaxis with immune globulin (IG) is effective if given within:", options: ["7 days", "14 days", "21 days", "30 days"], ans: 1 },
+                { q: "Which of the following is the most important public health measure to prevent HAV?", options: ["Mass vaccination", "Safe water and sanitation", "Antibiotic prophylaxis", "Isolation of cases"], ans: 1 },
+                { q: "The Hepatitis A vaccine is recommended for routine childhood immunization starting at:", options: ["Birth", "6 months", "12-23 months", "10 years"], ans: 2 },
+                { q: "A food handler diagnosed with Hepatitis A should be:", options: ["Allowed to continue working", "Excluded from work until cleared by health authority (usually 1-2 weeks after jaundice)", "Given antibiotics and allowed to work", "No restrictions"], ans: 1 },
+                { q: "Boiling water for at least 1 minute kills HAV. True or False?", options: ["True", "False – HAV is heat‑resistant", "Only chlorination works", "Freezing kills it"], ans: 0 },
+                { q: "Which of the following is NOT an effective environmental control measure?", options: ["Chlorination of water", "Proper sewage disposal", "Handwashing", "Using insect repellent"], ans: 3 },
+                { q: "Immune globulin (IG) provides:", options: ["Permanent immunity", "Temporary passive immunity (3-6 months)", "No protection", "Active infection"], ans: 1 },
+                { q: "In the Philippines, Hepatitis A vaccine is available in:", options: ["Public EPI for all children (routine)", "Private sector and some LGU programs (not universal EPI)", "Only for adults", "Not available"], ans: 1 }
+            ] },
+            treatment: { title: 'Treatment & Complications', next: 'phn', questions: [
+                { q: "The mainstay of treatment for Hepatitis A is:", options: ["Antiviral drugs", "Supportive care (rest, hydration, nutrition)", "Corticosteroids", "Liver transplant for all"], ans: 1 },
+                { q: "Which of the following should be avoided in acute Hepatitis A?", options: ["Alcohol", "Acetaminophen in high doses", "Hepatotoxic drugs", "All of the above"], ans: 3 },
+                { q: "Fulminant hepatitis (acute liver failure) occurs in approximately what percentage of HAV cases?", options: ["0.1-0.5%", "5%", "10%", "25%"], ans: 0 },
+                { q: "Chronic hepatitis does NOT occur after Hepatitis A infection. This statement is:", options: ["True", "False – 10% become chronic", "False – it causes cirrhosis", "False – only in children"], ans: 0 },
+                { q: "Relapsing hepatitis A is characterized by:", options: ["Permanent liver damage", "Recurrence of symptoms within 6 months after initial recovery", "Chronic carrier state", "Death"], ans: 1 },
+                { q: "Patients with pre‑existing chronic liver disease who acquire HAV have:", options: ["Milder disease", "Higher risk of fulminant hepatitis", "No difference", "Lower risk of jaundice"], ans: 1 },
+                { q: "Hospitalization for Hepatitis A is indicated for:", options: ["All cases", "Severe dehydration, fulminant hepatitis, or older adults with significant symptoms", "Only children", "No one"], ans: 1 },
+                { q: "A low‑fat, high‑carbohydrate diet is recommended during acute hepatitis to:", options: ["Prevent fatty liver", "Provide easy‑to‑digest energy", "Reduce nausea", "All of the above"], ans: 3 },
+                { q: "The mortality rate of fulminant Hepatitis A can be as high as:", options: ["<1%", "10-20%", "50%", "80%"], ans: 2 },
+                { q: "After recovery from Hepatitis A, a person:", options: ["Can be reinfected", "Has lifelong immunity", "Needs annual booster", "Is a chronic carrier"], ans: 1 }
+            ] },
+            phn: { title: 'PHN Role & Nursing Care', next: 'mnemonics', questions: [
+                { q: "A confirmed case of Hepatitis A should be reported to:", options: ["Local Epidemiology and Surveillance Unit (notifiable disease)", "Only the barangay captain", "No one", "Department of Tourism"], ans: 0 },
+                { q: "The PHN should advise close contacts of a Hepatitis A case to receive:", options: ["Nothing", "Immune globulin or vaccine within 14 days of exposure", "Antibiotics", "Isolation for 2 weeks"], ans: 1 },
+                { q: "In a school outbreak, the most important control measure is:", options: ["Closing the school", "Handwashing education and vaccination of exposed", "Mass antibiotics", "Fumigation"], ans: 1 },
+                { q: "A food handler with Hepatitis A should be excluded from work until:", options: ["Fever resolves", "At least 1-2 weeks after jaundice onset and medically cleared", "One month", "Permanent exclusion"], ans: 1 },
+                { q: "Which of the following is the most important nursing action to prevent secondary cases?", options: ["Isolate the patient at home", "Promote handwashing and safe food/water handling", "Give antibiotics to all contacts", "Close the water supply"], ans: 1 },
+                { q: "The PHN should educate the community that HAV is transmitted via:", options: ["Droplet", "Fecal‑oral", "Blood", "Mosquito"], ans: 1 },
+                { q: "A daycare center has a case of Hepatitis A. The PHN should recommend:", options: ["Vaccination of all staff and children (if within 14 days of exposure)", "Closing the center", "No action", "Only cleaning toys"], ans: 0 },
+                { q: "Which of the following is NOT a responsibility of the PHN in HAV control?", options: ["Contact tracing", "Health education", "Prescribing antivirals", "Outbreak investigation"], ans: 2 },
+                { q: "A pregnant woman is exposed to HAV. She should receive:", options: ["No prophylaxis", "Immune globulin (safe)", "Live vaccine", "Antibiotics"], ans: 1 },
+                { q: "The best long‑term prevention strategy in a community with poor sanitation is:", options: ["Mass vaccination and sanitation improvement", "Only vaccination", "Only handwashing", "Antibiotic water treatment"], ans: 0 }
+            ] }
+        };
+
+        // Build final quiz (50 items)
+        let finalQ = [];
+        for (let sec of ['overview','clinical','transmission','prevention','treatment','phn']) {
+            finalQ = finalQ.concat(quizzes[sec].questions.slice(0,7));
+        }
+        while(finalQ.length < 50) finalQ.push({ q: "What is the diagnostic marker for acute Hepatitis A?", options: ["Anti-HAV IgG", "Anti-HAV IgM", "HBsAg", "Anti-HCV"], ans: 1 });
+        quizzes['final_quiz'] = { title: 'Final 50‑Item Exam', next: null, questions: finalQ };
+
+        function unlockFirstSection() { if(!unlockedSections.includes('overview')) { unlockedSections.push('overview'); updateSidebarUI(); } showSection('overview'); }
+        function showSection(sectionId) {
+            if (!unlockedSections.includes(sectionId) && sectionId !== 'home') { alert("Please pass the Active Recall Quiz at the bottom of the previous section to unlock this content."); return; }
+            document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(sectionId)?.classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('bg-hepa-light','text-hepa-dark','border-r-4','border-hepa-dark'); btn.classList.add('text-slate-600'); });
+            const activeBtn = document.getElementById('btn-'+sectionId);
+            if(activeBtn) { activeBtn.classList.remove('text-slate-600'); activeBtn.classList.add('bg-hepa-light','text-hepa-dark','border-r-4','border-hepa-dark'); }
+            if(window.innerWidth < 768) document.getElementById('sidebar').classList.add('hidden');
+            document.querySelector('main').scrollTop = 0;
+        }
+        function updateSidebarUI() {
+            const sections = ['home','overview','clinical','transmission','prevention','treatment','phn','mnemonics','final_quiz_sec'];
+            sections.forEach(sec => {
+                const btn = document.getElementById('btn-'+sec);
+                if(!btn) return;
+                const lockIcon = btn.querySelector('.fa-lock'), mainIcon = btn.querySelector('.nav-icon');
+                if(unlockedSections.includes(sec) || sec==='home') { btn.classList.remove('locked-section'); if(lockIcon) lockIcon.classList.add('hidden'); if(mainIcon) mainIcon.classList.remove('hidden'); }
+                else { btn.classList.add('locked-section'); if(lockIcon) lockIcon.classList.remove('hidden'); if(mainIcon) mainIcon.classList.add('hidden'); }
+            });
+        }
+        let currentQuiz = null;
+        function openQuiz(sectionId) {
+            currentQuiz = sectionId;
+            const qd = quizzes[sectionId];
+            if(!qd) { console.error("Quiz not found:", sectionId); return; }
+            document.getElementById('quiz-title').innerText = qd.title;
+            const container = document.getElementById('quiz-questions-container');
+            container.innerHTML = '';
+            qd.questions.forEach((q, idx) => {
+                let html = `<div class="bg-slate-50 p-4 rounded-xl border mb-4" id="quiz-q-${idx}">
+                    <p class="font-bold mb-3">${idx+1}. ${q.q}</p>
+                    <div class="space-y-2" data-qidx="${idx}">`;
+                q.options.forEach((opt, oi) => {
+                    html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer">
+                        <input type="radio" name="q${idx}" value="${oi}" class="form-radio text-hepa">
+                        <span>${opt}</span>
+                    </label>`;
+                });
+                html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`;
+                container.innerHTML += html;
+            });
+            document.getElementById('quiz-submit-btn').classList.remove('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+            document.getElementById('quiz-modal').classList.remove('hidden');
+        }
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        function submitQuiz() {
+            const qd = quizzes[currentQuiz];
+            if(!qd) return;
+            let score = 0;
+            for(let i=0; i<qd.questions.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const isCorrect = (selected && parseInt(selected.value) === qd.questions[i].ans);
+                if(isCorrect) score++;
+                const feedbackDiv = document.querySelector(`.feedback-${i}`);
+                if(feedbackDiv) {
+                    feedbackDiv.classList.remove('hidden');
+                    const correctAnswerText = qd.questions[i].options[qd.questions[i].ans];
+                    if(isCorrect) {
+                        feedbackDiv.innerHTML = `<span class="text-green-700"><i class="fa-solid fa-check-circle mr-1"></i> Correct!</span>`;
+                        feedbackDiv.parentElement?.classList.add('quiz-feedback-correct');
+                        feedbackDiv.parentElement?.classList.remove('quiz-feedback-wrong');
+                    } else {
+                        const selectedText = selected ? qd.questions[i].options[parseInt(selected.value)] : "No answer";
+                        feedbackDiv.innerHTML = `<span class="text-red-700"><i class="fa-solid fa-times-circle mr-1"></i> Incorrect. Correct answer: <strong>${correctAnswerText}</strong>. Your answer: ${selectedText}.</span>`;
+                        feedbackDiv.parentElement?.classList.add('quiz-feedback-wrong');
+                        feedbackDiv.parentElement?.classList.remove('quiz-feedback-correct');
+                    }
+                }
+            }
+            const percent = (score/qd.questions.length)*100;
+            const resultDiv = document.getElementById('quiz-result-container');
+            const btn = document.getElementById('quiz-submit-btn');
+            btn.classList.add('hidden');
+            resultDiv.classList.remove('hidden');
+            if(percent >= 75) {
+                if(currentQuiz === 'final_quiz') {
+                    resultDiv.innerHTML = `<div class="text-amber-500 text-6xl mb-4 text-center">🏆</div><h3 class="text-2xl font-black text-center">Excellent!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><p class="mt-2 text-center text-green-700">You mastered Hepatitis A!</p><button onclick="closeQuiz()" class="mt-4 w-full bg-slate-800 text-white py-2 rounded-lg">Close</button>`;
+                    return;
+                }
+                if(qd.next && !unlockedSections.includes(qd.next)) { unlockedSections.push(qd.next); if(qd.next === 'mnemonics') unlockedSections.push('final_quiz_sec'); updateSidebarUI(); }
+                resultDiv.innerHTML = `<div class="text-green-600 text-5xl mb-4 text-center">✓</div><h3 class="text-2xl font-black text-center">Passed!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Unlock Next Section</button>`;
+            } else {
+                resultDiv.innerHTML = `<div class="text-red-500 text-5xl mb-4 text-center">✗</div><h3 class="text-2xl font-black text-center">Failed</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%) – need 75%.</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Try Again</button>`;
+            }
+        }
+        function toggleRecallMode() {
+            const active = !document.body.classList.contains('recall-mode');
+            const toggle = document.getElementById('recall-toggle'), knob = document.getElementById('recall-knob');
+            if(active) { document.body.classList.add('recall-mode'); toggle.classList.add('bg-hepa-dark'); knob.classList.add('translate-x-6'); }
+            else { document.body.classList.remove('recall-mode'); toggle.classList.remove('bg-hepa-dark'); knob.classList.remove('translate-x-6'); }
+        }
+        function toggleMobileMenu() { const s=document.getElementById('sidebar'); if(s.classList.contains('hidden')) s.classList.remove('hidden','flex','absolute','h-full','z-50'); else s.classList.add('hidden'); }
+        document.addEventListener('DOMContentLoaded', () => { updateSidebarUI(); document.querySelectorAll('.reveal-text').forEach(el => el.addEventListener('click', function(){ if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed'); })); });
+    </script>
+</body>
+</html>
